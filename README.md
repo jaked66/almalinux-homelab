@@ -1,6 +1,6 @@
 # Homelab: Linux-ylläpidon harjoitusympäristö
 
-Oma harjoitusympäristö Linux-järjestelmänvalvonnan opetteluun. Tavoitteena on oppia ylläpidon perusasiat käytännössä: palvelimen asennus, turvallinen etäyhteys, varmuuskopiointi ja palautus sekä toistuvien tehtävien automatisointi.
+Oma harjoitusympäristö Linux-järjestelmän opetteluun. Tavoitteena on oppia ylläpidon perusasiat käytännössä: palvelimen asennus, turvallinen etäyhteys, varmuuskopiointi ja palautus sekä toistuvien tehtävien automatisointi.
 
 ## Ympäristö
 
@@ -8,10 +8,8 @@ Oma harjoitusympäristö Linux-järjestelmänvalvonnan opetteluun. Tavoitteena o
 |---|---|
 | Isäntäkone | Arch Linux |
 | Virtualisointi | KVM / QEMU / libvirt (virt-manager ja virsh) |
-| Vieraskone | AlmaLinux 10 (Minimal Install), 2 vCPU, 2 GB RAM, 20 GB levy |
-| Verkko | libvirtin oletus-NAT (192.168.122.0/24) |
+| Virtuaalikone | AlmaLinux 10 (Minimal Install), 2 vCPU, 2 GB RAM, 20 GB levy |
 
-Valitsin AlmaLinuxin, koska se on RHEL-yhteensopiva ja yleinen yritysympäristöissä.
 
 ## Tehty
 
@@ -45,13 +43,11 @@ tar -tzf ~/backups/backup_*.tar.gz   # tarkista arkiston sisältö
 ```
 
 ## Työn alla
-- [ ] Palautustesti: varmuuskopion purku ja sisällön tarkistus
-- [ ] Ajastus cronilla (`crond`) ja lokitus tiedostoon
 - [ ] PostgreSQL: asennus, `pg_dump` ja palautus
 - [ ] Kaksi VM:ää ja PostgreSQL-replikointi
 - [ ] SSH-kovennuksen automatisointi Ansiblella
 
-## Vianetsintä ja opitut asiat
+## Selvitetyt viat
 
 **VM:llä ei ollut verkkoyhteyttä, vaikka SSH isännältä toimi.**
 Tutkin asiaa vaiheittain: VM:n osoite ja reitti olivat kunnossa ja yhdyskäytävä vastasi, joten vika oli isännän puolella. Isännällä oli netti ja `ip_forward = 1`, ja libvirtin NAT-säännöt olivat olemassa, mutta niiden pakettilaskurit olivat nollassa. Syy oli Docker, joka asettaa FORWARD-ketjun oletuskäytännön DROP-tilaan. Ratkaisin ongelman sallimalla `virbr0`-liikenteen `DOCKER-USER`-ketjussa.
@@ -59,8 +55,5 @@ Tutkin asiaa vaiheittain: VM:n osoite ja reitti olivat kunnossa ja yhdyskäytäv
 **`tar: command not found`**
 Minimal-asennus ei sisällä kaikkia tuttuja työkaluja. Asensin tarvittavat paketit (`tar`, `gzip`, `cronie`) komennolla `dnf`.
 
-**Skriptin syntaksivirheet**
-Lainausmerkit ja `$`/`%`-merkit menivät sekaisin kirjoittaessa. Opin käyttämään `bash -n` -syntaksitarkistusta ja `cat -n` -komentoa rivinumeroiden näkemiseen. Pidemmät skriptit kirjoitan jatkossa omalla koneella ja kopioin ne palvelimelle.
-
 ## Tavoite
-Syventää osaamista erityisesti RHEL-pohjaisissa ympäristöissä, tietokantojen varmistuksessa ja palautuksessa sekä automaatiossa.
+Harjoitus.
