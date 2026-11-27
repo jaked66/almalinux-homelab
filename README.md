@@ -49,7 +49,6 @@ tar -tzf ~/backups/backup_*.tar.gz   # tarkista arkiston sisältö
 - Skripti: [`postgres/pg_backup.sh`](postgres/pg_backup.sh) (aikaleimattu dump, yli 7 päivää vanhat poistetaan)
 
 ## Työn alla
-- [ ] PostgreSQL: asennus, `pg_dump` ja palautus
 - [ ] Kaksi VM:ää ja PostgreSQL-replikointi
 - [ ] SSH-kovennuksen automatisointi Ansiblella
 
