@@ -41,6 +41,12 @@ chmod +x backup.sh
 ./backup.sh
 tar -tzf ~/backups/backup_*.tar.gz   # tarkista arkiston sisältö
 ```
+### 5. PostgreSQL: varmuuskopio ja palautus
+- PostgreSQL 16 asennettu AlmaLinux-VM:lle (`dnf`, `postgresql-setup --initdb`, `systemctl`)
+- Luotu testitietokanta `testdb` ja taulu `asiakkaat`
+- Varmuuskopio `pg_dump`-komennolla
+- **Palautustesti:** tietokanta tuhottu (`DROP DATABASE`), luotu uudelleen ja palautettu dumpista. Sisältö tarkistettu `SELECT`-kyselyllä.
+- Skripti: [`postgres/pg_backup.sh`](postgres/pg_backup.sh) (aikaleimattu dump, yli 7 päivää vanhat poistetaan)
 
 ## Työn alla
 - [ ] PostgreSQL: asennus, `pg_dump` ja palautus
